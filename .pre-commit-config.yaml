@@ -21,7 +21,7 @@ repos:
       - id: actionlint
 
   - repo: https://github.com/codingjoe/esupgrade
-    rev: 2026.1.0
+    rev: 2026.1.3
     hooks:
       - id: esupgrade
 

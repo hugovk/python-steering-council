@@ -16,3 +16,22 @@ function drawChart(rows) {
 
   chart.draw(dataTable, options);
 }
+
+// Size the chart so every row shows without an inner scrollbar
+function drawFittedChart(rows) {
+  const container = document.getElementById("chart_div");
+  // One row per person (~41px each) plus the axis
+  const people = new Set(rows.map((row) => row[0])).size;
+  container.style.height = `${people * 41 + 60}px`;
+  drawChart(rows);
+  // Row height varies with fonts and browsers: if the timeline still
+  // added an inner scrollbar, grow by the hidden amount and redraw
+  const scroller = [...container.querySelectorAll("div")].find(
+    (div) => div.style.overflowY === "scroll" && div.scrollHeight > div.clientHeight,
+  );
+  if (scroller) {
+    const extra = scroller.scrollHeight - scroller.clientHeight;
+    container.style.height = `${container.offsetHeight + extra + 10}px`;
+    drawChart(rows);
+  }
+}
